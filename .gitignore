@@ -45,7 +45,10 @@ app.*.map.json
 # Build artifacts - ignore everything except Windows release build
 /build/
 !/build/windows/
+/build/windows/*
 !/build/windows/x64/
+/build/windows/x64/*
 !/build/windows/x64/runner/
+/build/windows/x64/runner/*
 !/build/windows/x64/runner/Release/
 !/build/windows/x64/runner/Release/**
