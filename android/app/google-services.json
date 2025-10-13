@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "665661760999",
+    "project_id": "keukencheck-732e2",
+    "storage_bucket": "keukencheck-732e2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:665661760999:android:cea90468b42f271903c942",
+        "android_client_info": {
+          "package_name": "com.example.keukencheck"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNLed52r5JSRgDUQaQDjF89_HK3-nZdMQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
