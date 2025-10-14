@@ -42,13 +42,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Build artifacts - ignore everything except Windows release build
+# Build artifacts
 /build/
-!/build/windows/
-/build/windows/*
-!/build/windows/x64/
-/build/windows/x64/*
-!/build/windows/x64/runner/
-/build/windows/x64/runner/*
-!/build/windows/x64/runner/Release/
-!/build/windows/x64/runner/Release/**
+
+# Firebase SDK files
+firebase_*.lib
+firebase_*.zip
+*.pdb
