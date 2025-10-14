@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/product.dart';
-import 'package:keukencheck/widgets/employee_dropdown.dart';
-import 'package:keukencheck/widgets/print_button.dart';
+import 'package:keukencheck/widgets/print/employee_dropdown.dart';
+import 'package:keukencheck/widgets/print/print_button.dart';
 import 'package:keukencheck/functions/printer.dart';
 
 class SelectAndPrint extends StatefulWidget {

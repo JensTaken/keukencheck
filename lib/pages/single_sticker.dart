@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/product.dart';
-import 'package:keukencheck/widgets/select_and_print.dart';
+import 'package:keukencheck/widgets/print/select_and_print.dart';
 import 'package:keukencheck/widgets/singlesticker/fields.dart';
 
 class SingleSticker extends StatefulWidget {
@@ -96,7 +96,6 @@ class _SingleStickerState extends State<SingleSticker> {
           selectedDate = newDateTime;
         });
       } else {
-        // If user cancels time selection, still use the selected date with current time
         final DateTime newDateTime = DateTime(
           pickedDate.year,
           pickedDate.month,

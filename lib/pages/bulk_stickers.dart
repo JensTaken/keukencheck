@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/product.dart';
 import 'package:keukencheck/widgets/bulk/product_widget.dart';
 import 'package:keukencheck/widgets/bulk/category_slider.dart';
-import 'package:keukencheck/widgets/select_and_print.dart';
+import 'package:keukencheck/widgets/print/select_and_print.dart';
 
 class BulkStickers extends StatefulWidget {
   final List<Product> products;

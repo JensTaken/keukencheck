@@ -20,10 +20,9 @@ class CategorySlider extends StatelessWidget {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.only(left: 0, right: 0),
-        itemCount: categories.length + 1, // +1 voor "All" optie
+        itemCount: categories.length + 1, 
         itemBuilder: (context, index) {
           if (index == 0) {
-            // "All" option
             return _buildCategoryChip(
               label: 'Alle',
               isSelected: selectedCategory == null,
