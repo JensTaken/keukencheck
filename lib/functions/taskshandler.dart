@@ -222,7 +222,8 @@ Future<List<Task>> fetchCompletedTasks(DateTime date) async {
     }
 
     final fields = data['fields'] as Map<String, dynamic>;
-    if (!fields.containsKey('completedTasks') || fields['completedTasks'] == null) {
+    if (!fields.containsKey('completedTasks') || fields['completedTasks'] == null || fields['completedTasks']['arrayValue']['values'] == null) {
+      print("No completed tasks found for date: $docId");
       return <Task>[];
     }
 
@@ -429,5 +430,41 @@ Future<bool> switchOpenClose(DateTime day) async {
     }
   } catch (e) {
     return false;
+  }
+}
+
+Future<void> resetDayToOpen(DateTime day) async {
+  try {
+    final docId = "${day.day.toString().padLeft(2, '0')}_${day.month.toString().padLeft(2, '0')}_${day.year}";
+    final dateStr = "${day.day.toString().padLeft(2, '0')}-${day.month.toString().padLeft(2, '0')}-${day.year}";
+    final String endpoint = "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/v1/tasks/completed/$docId?key=$apiKey";
+    final resetData = {
+      "fields": {
+        "date": {"stringValue": dateStr},
+        "open": {"booleanValue": true},
+        "lastUpdated": {"stringValue": DateTime.now().toIso8601String()},
+        "completedTasks": {
+          "arrayValue": {
+            "values": []
+          }
+        }
+      }
+    };
+
+    final response = await http.patch(
+      Uri.parse(endpoint),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: json.encode(resetData),
+    );
+
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      print("✅ Day reset successfully: $docId");
+    } else {
+      print("❌ Failed to reset day: ${response.statusCode}");
+    }
+  } catch (e) {
+    print("❌ Error resetting day: $e");
   }
 }

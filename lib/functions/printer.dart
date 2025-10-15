@@ -6,7 +6,8 @@ import 'package:keukencheck/functions/dutch_dates.dart';
 Future<bool> printStickers(String employee, List<Product> products) async{
     for (var product in products) {
       for (var i = 0; i < product.quantity; i++) {
-        final exitCode = await printLabel(product.name, DateTime.now().add(Duration(days: product.days)), employee);
+        final expiryDate = DateTime.now().add(Duration(days: product.days));
+        final exitCode = await printLabel(product.name, DateTime(expiryDate.year, expiryDate.month, expiryDate.day, 23, 59, 59), employee);
         if (exitCode != 0) {
           return false;
         }

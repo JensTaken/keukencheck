@@ -55,7 +55,6 @@ class TaskScroller extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Checkbox positioned at top-left
                 Padding(
                   padding: const EdgeInsets.only(top: 0, right: 12),
                   child: Checkbox(
@@ -64,7 +63,6 @@ class TaskScroller extends StatelessWidget {
                     activeColor: Colors.green,
                   ),
                 ),
-                // Content column
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

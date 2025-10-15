@@ -96,7 +96,6 @@ Future<List<Product>> fetchProducts() async {
             .cast<Product>()
             .toList();
         returnval.sort((a, b) => a.name.compareTo(b.name));
-
         return returnval;
       }
       return <Product>[];
@@ -150,7 +149,7 @@ Future<List<Product>> fetchProducts() async {
         .cast<Product>()
         .toList();
     returnval.sort((a, b) => a.name.compareTo(b.name));
-
+    print(returnval.length);
     return returnval;
   } catch (e) {
     return productsFromCache();
@@ -294,6 +293,8 @@ Future<List<Task>> fetchTasks() async {
         .where((task) => task != null)
         .cast<Task>()
         .toList();
+
+    tasks.sort((a, b) => a.title.compareTo(b.title));
 
     return tasks;
   } catch (e) {

@@ -76,6 +76,8 @@ class CategorySlider extends StatelessWidget {
 
   String _getCategoryDisplayName(Category category) {
     switch (category) {
+      case Category.garnering:
+        return 'Garnering';
       case Category.warm:
         return 'Warm';
       case Category.koud:

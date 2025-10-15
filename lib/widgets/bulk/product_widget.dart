@@ -14,8 +14,9 @@ class ProductWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final expiryDate = DateTime.now().add(Duration(days: product.days));
-
+ 
+    final datewithdaysadded = DateTime.now().add(Duration(days: product.days));
+    final expiryDate = DateTime(datewithdaysadded.year, datewithdaysadded.month, datewithdaysadded.day, 23, 59, 59);
     return Container(
       height: 90,
       margin: const EdgeInsets.symmetric(vertical: 4),

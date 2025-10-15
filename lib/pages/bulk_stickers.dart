@@ -108,7 +108,7 @@ class _BulkStickersState extends State<BulkStickers> {
         .where((product) => product.selected)
         .fold(0, (sum, product) => sum + product.quantity);
     final displayProducts = filteredProducts;
-
+    categories.sort((a,b) => a.name.compareTo(b.name));
     return Padding(
       padding: EdgeInsets.all(10),
       child: Column(
