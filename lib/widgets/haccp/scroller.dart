@@ -40,7 +40,7 @@ class TaskScroller extends StatelessWidget {
 
     return ListView.builder(
       physics: enable ? ScrollPhysics() : NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       itemCount: tasks.length,
       itemBuilder: (context, index) {
         final task = tasks[index];
@@ -50,67 +50,76 @@ class TaskScroller extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 8,
-            ),
-            leading: Checkbox(
-              value: task.completed,
-              onChanged: (_) => enable ? onTaskToggle(index) : null,
-              activeColor: Colors.green,
-            ),
-            title: Text(
-              task.title,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                decoration: task.completed 
-                    ? TextDecoration.lineThrough 
-                    : TextDecoration.none,
-                color: task.completed 
-                    ? Colors.grey[600] 
-                    : Colors.black87,
-              ),
-            ),
-            subtitle: Column(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (task.description.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      task.description,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: task.completed 
-                            ? Colors.grey[500] 
-                            : Colors.grey[700],
-                      ),
-                    ),
+                // Checkbox positioned at top-left
+                Padding(
+                  padding: const EdgeInsets.only(top: 0, right: 12),
+                  child: Checkbox(
+                    value: task.completed,
+                    onChanged: (_) => enable ? onTaskToggle(index) : null,
+                    activeColor: Colors.green,
                   ),
-                if (task.medewerker.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.blue[100],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        task.medewerker,
+                ),
+                // Content column
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        task.title,
                         style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.blue[800],
-                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          decoration: task.completed 
+                              ? TextDecoration.lineThrough 
+                              : TextDecoration.none,
+                          color: task.completed 
+                              ? Colors.grey[600] 
+                              : Colors.black87,
                         ),
                       ),
-                    ),
+                      if (task.description.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            task.description.replaceAll(r"\n", "\n"),
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: task.completed 
+                                  ? Colors.grey[500] 
+                                  : Colors.grey[700],
+                            ),
+                          ),
+                        ),
+                      if (task.medewerker.isNotEmpty && task.data["completedAt"] != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.grey[100],
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              "${task.medewerker} op ${task.data["completedAt"].toString().split(" ").first} om ${task.data["completedAt"].toString().split(" ")[3]}",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey[800],
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
+                ),
               ],
             ),
           ),

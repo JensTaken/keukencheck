@@ -65,7 +65,7 @@ class ProductWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  'Weg op: ${formatDutchDate(expiryDate)}',
+                  'Weg op: ${formatDutchDate(expiryDate, true)}',
                   style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                 ),
               ],

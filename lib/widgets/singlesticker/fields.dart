@@ -77,7 +77,7 @@ class SingleStickerFields extends StatelessWidget {
                 Icon(Icons.calendar_month, size: 18, color: Colors.grey[600]),
                 SizedBox(width: 8),
                 Text(
-                  formatDutchDate(selectedDate),
+                  formatDutchDate(selectedDate, true),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                 ),
               ],

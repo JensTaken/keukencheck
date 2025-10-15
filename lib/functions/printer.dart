@@ -6,7 +6,6 @@ import 'package:keukencheck/functions/dutch_dates.dart';
 Future<bool> printStickers(String employee, List<Product> products) async{
     for (var product in products) {
       for (var i = 0; i < product.quantity; i++) {
-        print({product.name, DateTime.now().add(Duration(days: product.days)), product.categories, employee});
         final exitCode = await printLabel(product.name, DateTime.now().add(Duration(days: product.days)), employee);
         if (exitCode != 0) {
           return false;
@@ -18,7 +17,7 @@ Future<bool> printStickers(String employee, List<Product> products) async{
 }
 
 Future<int> printLabel(String naam, DateTime wegOpDatum, String medewerker) async {
-    final String formattedDate = formatDutchDate(wegOpDatum);
+    final String formattedDate = formatDutchDate(wegOpDatum, true);
     final String wegOpTekst = "Weg op:";
     try {
       final result = await Process.run(

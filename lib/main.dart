@@ -67,8 +67,11 @@ class _LayoutState extends State<Layout> {
 
   init() async {
     final List<String> employees = await fetchEmployees();
+    print("Employees loaded!");
     final List<Product> products = await fetchProducts();
+    print("Products loaded!");
     final List<Task> tasks = await fetchTasks();
+    print("Tasks loaded!");
 
     return {
       "employees": employees,
@@ -111,7 +114,14 @@ class _LayoutState extends State<Layout> {
                     SizedBox(
                       height: constraints.maxHeight,
                       width: constraints.maxWidth/2,
-                      child: BulkStickers(products: products, employees: employees,),
+                      child: BulkStickers(
+                        products: products,
+                        employees: employees,
+                        onRefresh: () async {
+                          setState(() {
+                          });
+                        },
+                      ),
                     )
                   ],
                 ) 
@@ -120,7 +130,15 @@ class _LayoutState extends State<Layout> {
                         SingleSticker(employees: employees),
                          SizedBox(
                           height: 600,
-                          child: BulkStickers(products: products, employees: employees,)
+                          child: BulkStickers(
+                            products: products,
+                            employees: employees,
+                            onRefresh: () async {
+                              setState(() {
+                                
+                              });
+                            },
+                          ),
                           ),
                         Haccp(tasks: tasks, employees: employees,),
                        

@@ -1,5 +1,5 @@
 
-  String formatDutchDate(DateTime date) {
+  String formatDutchDate(DateTime date, bool showhourminute) {
     const dutchDays = ['Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za', 'Zo'];
     const dutchMonths = [
       'Jan', 'Feb', 'Mrt', 'Apr', 'Mei', 'Jun',
@@ -12,5 +12,5 @@
     final hour = date.hour.toString().padLeft(2, '0');
     final minute = date.minute.toString().padLeft(2, '0');
     
-    return '$dayName $day $month $hour:$minute';
+    return '$dayName $day $month ${showhourminute ? '$hour:$minute' : ''}';
   }
