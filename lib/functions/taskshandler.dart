@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:keukencheck/classes/task.dart';
 import 'package:keukencheck/classes/taskwithcompleted.dart';
-import 'package:keukencheck/functions/fetchers.dart';
-
 
 final String productid = "keukencheck-732e2";
 final String apiKey = "AIzaSyAPDhGrzdD4Ztetk-k0dQofpgRDrbQpSVU";

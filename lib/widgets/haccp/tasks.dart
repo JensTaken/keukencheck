@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/task.dart';
 import 'package:keukencheck/functions/dutch_dates.dart';
-import 'package:keukencheck/functions/fetchers.dart';
 import 'package:keukencheck/widgets/print/employee_dropdown.dart';
 import 'package:keukencheck/widgets/haccp/scroller.dart';
 import 'package:keukencheck/functions/taskshandler.dart';

@@ -29,6 +29,13 @@ class _SingleStickerState extends State<SingleSticker> {
     super.dispose();
   }
 
+  void resetAfterPrint() {
+    setState(() {
+      namecontroller.clear();
+      selectedDate = DateTime.now().add(const Duration(days: 1));
+    });
+  }
+
   Future<void> selectDate() async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
@@ -142,6 +149,7 @@ class _SingleStickerState extends State<SingleSticker> {
                   categories: [Category.warm],
                 ),
               ],
+              onPrintCompleted: resetAfterPrint,
             ),
           ],
         ),
