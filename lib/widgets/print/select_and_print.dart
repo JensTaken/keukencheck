@@ -41,8 +41,7 @@ class _SelectAndPrintState extends State<SelectAndPrint> {
     setState(() {
       isLoading = true;
     });
-
-    final bool printSuccess = await printStickers(
+    bool printSuccess = await printStickers(
       selectedEmployee!,
       widget.products,
     );
@@ -51,7 +50,7 @@ class _SelectAndPrintState extends State<SelectAndPrint> {
     setState(() {
       isLoading = false;
     });
-
+    
     if (printSuccess) {
       setState(() {
         selectedEmployee = null;

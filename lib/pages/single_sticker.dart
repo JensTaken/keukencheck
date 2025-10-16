@@ -53,19 +53,19 @@ class _SingleStickerState extends State<SingleSticker> {
         builder: (BuildContext context, Widget? child) {
           return Theme(
             data: Theme.of(context).copyWith(
-              timePickerTheme: TimePickerThemeData(
+              timePickerTheme: const TimePickerThemeData(
                 backgroundColor: Colors.white,
                 hourMinuteShape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  side: BorderSide(color: Colors.grey[300]!, width: 2),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  side: BorderSide(color: Color(0xFFE0E0E0), width: 2), 
                 ),
-                dayPeriodBorderSide: BorderSide(color: Colors.grey[300]!, width: 2),
-                dayPeriodColor: Colors.grey[50],
+                dayPeriodBorderSide: BorderSide(color: Color(0xFFE0E0E0), width: 2), 
+                dayPeriodColor: Color(0xFFFAFAFA), 
                 dayPeriodTextColor: Colors.black87,
-                hourMinuteColor: Colors.grey[50],
+                hourMinuteColor: Color(0xFFFAFAFA), 
                 hourMinuteTextColor: Colors.black87,
                 dialHandColor: Colors.black87,
-                dialBackgroundColor: Colors.grey[100],
+                dialBackgroundColor: Color(0xFFF5F5F5), 
                 dialTextColor: Colors.black87,
                 entryModeIconColor: Colors.black87,
                 helpTextStyle: TextStyle(
@@ -122,14 +122,14 @@ class _SingleStickerState extends State<SingleSticker> {
   Widget build(BuildContext context) {
     return Container(
       height: 320,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: Colors.grey[300]!, width: 1),
-        borderRadius: BorderRadius.circular(10),
+        border: Border.fromBorderSide(BorderSide(color: Color(0xFFE0E0E0), width: 1)), 
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
-      margin: EdgeInsets.fromLTRB(20, 15, 20, 0),
+      margin: const EdgeInsets.fromLTRB(20, 15, 20, 0),
       child: Padding(
-        padding: EdgeInsetsGeometry.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,

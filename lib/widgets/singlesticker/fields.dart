@@ -32,30 +32,30 @@ class SingleStickerFields extends StatelessWidget {
           decoration: InputDecoration(
             border: InputBorder.none,
             hintText: 'Productnaam...',
-            hintStyle: TextStyle(
+            hintStyle: const TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
-              color: Colors.grey[300]!,
+              color: Color(0xFFE0E0E0), 
             ),
           ),
         ),
-        Divider(color: Colors.grey[300]!),
-        Text("Weg op:"),
+        const Divider(color: Color(0xFFE0E0E0)), 
+        const Text("Weg op:"),
         Padding(
-          padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+          padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
           child: ElevatedButton(
             onPressed: onPressedWegOp,
             style: ButtonStyle(
-              backgroundColor: WidgetStateProperty.all(Colors.grey[300]!),
+              backgroundColor: WidgetStateProperty.all(const Color(0xFFE0E0E0)), 
               foregroundColor: WidgetStateProperty.all(Colors.black87),
               elevation: WidgetStateProperty.all(0),
               padding: WidgetStateProperty.all(
-                EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               ),
               shape: WidgetStateProperty.all(
                 RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
-                  side: BorderSide(color: Colors.grey[300]!, width: 1),
+                  side: const BorderSide(color: Color(0xFFE0E0E0), width: 1), 
                 ),
               ),
               splashFactory: NoSplash.splashFactory,
@@ -66,7 +66,7 @@ class SingleStickerFields extends StatelessWidget {
                   return Colors.transparent;
                 }
                 if (states.contains(WidgetState.pressed)) {
-                  return Colors.grey[100];
+                  return const Color(0xFFF5F5F5); 
                 }
                 return Colors.transparent;
               }),
@@ -74,11 +74,11 @@ class SingleStickerFields extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.calendar_month, size: 18, color: Colors.grey[600]),
-                SizedBox(width: 8),
+                const Icon(Icons.calendar_month, size: 18, color: Color(0xFF757575)), 
+                const SizedBox(width: 8),
                 Text(
                   formatDutchDate(selectedDate, true),
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                 ),
               ],
             ),

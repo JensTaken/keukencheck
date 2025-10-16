@@ -8,7 +8,7 @@ import 'package:keukencheck/pages/single_sticker.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -27,11 +27,10 @@ class MyApp extends StatelessWidget {
           onSurface: Colors.black,
           outline: Colors.grey,
         ),
-       
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             foregroundColor: Colors.black,
-            backgroundColor: Colors.grey[100],
+            backgroundColor: const Color(0xFFF5F5F5), 
           ),
         ),
         textTheme: const TextTheme(
@@ -42,8 +41,7 @@ class MyApp extends StatelessWidget {
       ),
       home: const Layout(),
     );
-  }
-}
+  }}
 
 class Layout extends StatefulWidget {
   const Layout({super.key});
@@ -54,30 +52,46 @@ class Layout extends StatefulWidget {
 }
 
 class _LayoutState extends State<Layout> {
+  
+  late Future<Map<String, dynamic>> _dataFuture;
 
   @override
   void initState() {
     super.initState();
+    _dataFuture = _initializeData();
   }
 
-  @override
-  void dispose() {
-    super.dispose();
+  Future<Map<String, dynamic>> _initializeData() async {
+    try {
+      
+      final results = await Future.wait([
+        fetchEmployees(),
+        fetchProducts(),
+        fetchTasks(),
+      ]);
+
+      print("All data loaded!");
+      return {
+        "employees": results[0] as List<String>,
+        "products": results[1] as List<Product>,
+        "tasks": results[2] as List<Task>,
+      };
+    } catch (e) {
+      print("Error loading data: $e");
+      
+      return {
+        "employees": <String>[],
+        "products": <Product>[],
+        "tasks": <Task>[],
+      };
+    }
   }
 
-  init() async {
-    final List<String> employees = await fetchEmployees();
-    print("Employees loaded!");
-    final List<Product> products = await fetchProducts();
-    print("Products loaded!");
-    final List<Task> tasks = await fetchTasks();
-    print("Tasks loaded!");
-
-    return {
-      "employees": employees,
-      "products": products,
-      "tasks": tasks
-    };
+  
+  void _refreshData() {
+    setState(() {
+      _dataFuture = _initializeData();
+    });
   }
 
   @override
@@ -86,73 +100,69 @@ class _LayoutState extends State<Layout> {
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: LayoutBuilder(
-          builder: (context, constraints) =>
-              FutureBuilder(
-                future: init(),
-                builder: (context, snapshot) { 
-                  if(snapshot.hasData) {
-                    final data = snapshot.data as Map<String, dynamic>;
-                    final employees = data["employees"] as List<String>;
-                    final products = data["products"] as List<Product>;
-                    final tasks = data["tasks"] as List<Task>;
-                    return SingleChildScrollView(
-                    child: constraints.maxWidth > 850 ?
-                    Row(
-                      children: [
-                      SizedBox(
-                      height: constraints.maxHeight,
-                      width: constraints.maxWidth/2,
-                      child: SingleChildScrollView(
-                        child: Column(
+          builder: (context, constraints) => FutureBuilder<Map<String, dynamic>>(
+            future: _dataFuture,
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                final data = snapshot.data!;
+                final employees = data["employees"] as List<String>;
+                final products = data["products"] as List<Product>;
+                final tasks = data["tasks"] as List<Task>;
+                return SingleChildScrollView(
+                  child: constraints.maxWidth > 850
+                      ? Row(
+                          children: [
+                            SizedBox(
+                              height: constraints.maxHeight,
+                              width: constraints.maxWidth / 2,
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: [
+                                    SingleSticker(employees: employees),
+                                    Haccp(employees: employees, tasks: tasks),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: constraints.maxHeight,
+                              width: constraints.maxWidth / 2,
+                              child: BulkStickers(
+                                products: products,
+                                employees: employees,
+                                onRefresh: _refreshData,
+                              ),
+                            ),
+                          ],
+                        )
+                      : Column(
                           children: [
                             SingleSticker(employees: employees),
-                            Haccp(employees: employees, tasks: tasks,)
+                            SizedBox(
+                              height: 600,
+                              child: BulkStickers(
+                                products: products,
+                                employees: employees,
+                                onRefresh: _refreshData,
+                              ),
+                            ),
+                            Haccp(tasks: tasks, employees: employees),
                           ],
                         ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: constraints.maxHeight,
-                      width: constraints.maxWidth/2,
-                      child: BulkStickers(
-                        products: products,
-                        employees: employees,
-                        onRefresh: () async {
-                          setState(() {
-                          });
-                        },
-                      ),
-                    )
-                  ],
-                ) 
-                  : Column(
-                      children: [
-                        SingleSticker(employees: employees),
-                         SizedBox(
-                          height: 600,
-                          child: BulkStickers(
-                            products: products,
-                            employees: employees,
-                            onRefresh: () async {
-                              setState(() {
-                                
-                              });
-                            },
-                          ),
-                          ),
-                        Haccp(tasks: tasks, employees: employees,),
-                       
-                      ]
-                )
                 );
-                } else {
-                  return Center(child: CircularProgressIndicator(color: Colors.black,));
-                }
-                
-                
-          })
-          
-            ),
-      ));
+              } else if (snapshot.hasError) {
+                return const Center(
+                  child: Text('Error loading data'),
+                );
+              } else {
+                return const Center(
+                  child: CircularProgressIndicator(color: Colors.black),
+                );
+              }
+            },
+          ),
+        ),
+      ),
+    );
   }
 }

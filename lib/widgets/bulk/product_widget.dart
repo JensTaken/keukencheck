@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/product.dart';
 import 'package:keukencheck/functions/dutch_dates.dart';
 
-class ProductWidget extends StatelessWidget {
+class ProductWidget extends StatefulWidget {
   final Product product;
   final Function(Product) onProductUpdate;
 
@@ -13,42 +13,74 @@ class ProductWidget extends StatelessWidget {
   });
 
   @override
+  State<ProductWidget> createState() => _ProductWidgetState();
+}
+
+class _ProductWidgetState extends State<ProductWidget> {
+  
+  late String _formattedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    _calculateFormattedDate();
+  }
+
+  @override
+  void didUpdateWidget(ProductWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    
+    if (oldWidget.product.days != widget.product.days) {
+      _calculateFormattedDate();
+    }
+  }
+
+  void _calculateFormattedDate() {
+    final dateWithDaysAdded = DateTime.now().add(Duration(days: widget.product.days));
+    final expiryDate = DateTime(
+      dateWithDaysAdded.year,
+      dateWithDaysAdded.month,
+      dateWithDaysAdded.day,
+      23,
+      59,
+      59,
+    );
+    _formattedDate = formatDutchDate(expiryDate, true);
+  }
+
+  @override
   Widget build(BuildContext context) {
- 
-    final datewithdaysadded = DateTime.now().add(Duration(days: product.days));
-    final expiryDate = DateTime(datewithdaysadded.year, datewithdaysadded.month, datewithdaysadded.day, 23, 59, 59);
     return Container(
       height: 90,
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: Colors.grey[300]!, width: 1),
-        borderRadius: BorderRadius.circular(10),
+        border: Border.fromBorderSide(BorderSide(color: Color(0xFFE0E0E0), width: 1)), 
+        borderRadius: BorderRadius.all(Radius.circular(10)),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
+            color: Color(0x1A000000), 
             spreadRadius: 1,
             blurRadius: 2,
-            offset: const Offset(0, 1),
+            offset: Offset(0, 1),
           ),
         ],
       ),
       child: Row(
         children: [
-          SizedBox(width: 6),
+          const SizedBox(width: 6),
           Transform.scale(
             scale: 1.2,
             child: Checkbox(
-              value: product.selected,
+              value: widget.product.selected,
               onChanged: (bool? value) {
-                onProductUpdate(product.copyWith(selected: value ?? false));
+                widget.onProductUpdate(widget.product.copyWith(selected: value ?? false));
               },
               activeColor: Colors.black,
             ),
           ),
-
-          SizedBox(width: 16),
+          const SizedBox(width: 16),
           Expanded(
             flex: 2,
             child: Column(
@@ -56,7 +88,7 @@ class ProductWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  product.name,
+                  widget.product.name,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
@@ -66,13 +98,12 @@ class ProductWidget extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  'Weg op: ${formatDutchDate(expiryDate, true)}',
-                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                  'Weg op: $_formattedDate', 
+                  style: const TextStyle(fontSize: 12, color: Color(0xFF757575)), 
                 ),
               ],
             ),
           ),
-
           Expanded(
             flex: 2,
             child: Row(
@@ -80,10 +111,10 @@ class ProductWidget extends StatelessWidget {
               children: [
                 Container(
                   height: 44,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.grey[300]!, width: 1),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF5F5F5), 
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    border: Border.fromBorderSide(BorderSide(color: Color(0xFFE0E0E0), width: 1)), 
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -92,9 +123,9 @@ class ProductWidget extends StatelessWidget {
                         width: 44,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: product.quantity > 1
+                          color: widget.product.quantity > 1
                               ? Colors.red
-                              : Colors.grey[300],
+                              : const Color(0xFFE0E0E0), 
                           borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(10),
                             bottomLeft: Radius.circular(10),
@@ -102,29 +133,28 @@ class ProductWidget extends StatelessWidget {
                         ),
                         child: IconButton(
                           padding: EdgeInsets.zero,
-                          onPressed: product.quantity > 1
+                          onPressed: widget.product.quantity > 1
                               ? () {
-                                  onProductUpdate(
-                                    product.copyWith(
-                                      quantity: product.quantity - 1,
+                                  widget.onProductUpdate(
+                                    widget.product.copyWith(
+                                      quantity: widget.product.quantity - 1,
                                     ),
                                   );
                                 }
                               : null,
                           icon: const Icon(Icons.remove, size: 20),
-                          color: product.quantity > 1
+                          color: widget.product.quantity > 1
                               ? Colors.white
-                              : Colors.grey[500],
+                              : const Color(0xFF9E9E9E), 
                         ),
                       ),
-
                       Container(
                         width: 52,
                         height: 42,
                         alignment: Alignment.center,
                         decoration: const BoxDecoration(color: Colors.white),
                         child: Text(
-                          '${product.quantity}',
+                          '${widget.product.quantity}',
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -132,7 +162,6 @@ class ProductWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-
                       Container(
                         width: 44,
                         height: 42,
@@ -146,8 +175,8 @@ class ProductWidget extends StatelessWidget {
                         child: IconButton(
                           padding: EdgeInsets.zero,
                           onPressed: () {
-                            onProductUpdate(
-                              product.copyWith(quantity: product.quantity + 1),
+                            widget.onProductUpdate(
+                              widget.product.copyWith(quantity: widget.product.quantity + 1),
                             );
                           },
                           icon: const Icon(Icons.add, size: 20),

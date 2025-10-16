@@ -72,7 +72,6 @@ class _BulkStickersState extends State<BulkStickers> {
 
   Future<void> _refreshData() async {
     if (widget.onRefresh != null && !isRefreshing) {
-      print("refresh!");
       setState(() {
         isRefreshing = true;
       });
@@ -107,10 +106,8 @@ class _BulkStickersState extends State<BulkStickers> {
     final selectedCount = products
         .where((product) => product.selected)
         .fold(0, (sum, product) => sum + product.quantity);
-    final displayProducts = filteredProducts;
-    categories.sort((a,b) => a.name.compareTo(b.name));
     return Padding(
-      padding: EdgeInsets.all(10),
+      padding: const EdgeInsets.all(10),
       child: Column(
         children: [
           Row(
@@ -129,27 +126,27 @@ class _BulkStickersState extends State<BulkStickers> {
                 child: IconButton(
                   onPressed: isRefreshing ? null : _refreshData,
                   icon: isRefreshing
-                      ? SizedBox(
+                      ? const SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              Colors.grey[600]!,
+                              Color(0xFF757575), // Static color instead of Colors.grey[600]
                             ),
                           ),
                         )
-                      : Icon(
+                      : const Icon(
                           Icons.refresh,
-                          color: Colors.grey[700],
+                          color: Color(0xFF616161), // Static color instead of Colors.grey[700]
                           size: 24,
                         ),
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.grey[100],
+                    backgroundColor: const Color(0xFFF5F5F5), // Static color instead of Colors.grey[100]
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
-                      side: BorderSide(
-                        color: Colors.grey[300]!,
+                      side: const BorderSide(
+                        color: Color(0xFFE0E0E0), // Static color instead of Colors.grey[300]
                         width: 1,
                       ),
                     ),
@@ -161,11 +158,12 @@ class _BulkStickersState extends State<BulkStickers> {
           ),
           Expanded(
             child: ListView.builder(
-              itemCount: displayProducts.length,
+              itemCount: filteredProducts.length,
               itemBuilder: (context, index) {
-                final product = displayProducts[index];
+                final product = filteredProducts[index];
                 final originalIndex = products.indexOf(product);
                 return ProductWidget(
+                  key: ValueKey(product.name), // Stable key for performance
                   product: product,
                   onProductUpdate: (Product updatedProduct) {
                     updateProduct(originalIndex, updatedProduct);

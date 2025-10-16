@@ -13,6 +13,17 @@ class CategorySlider extends StatelessWidget {
     required this.onCategoryChanged,
   });
 
+  
+  static const Map<Category, String> _categoryNames = {
+    Category.garnering: 'Garnering',
+    Category.warm: 'Warm',
+    Category.koud: 'Koud',
+    Category.bediening: 'Bediening',
+    Category.vries: 'Vries',
+    Category.lunch: 'Lunch',
+    Category.saladiere: 'Saladière',
+  };
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -20,7 +31,7 @@ class CategorySlider extends StatelessWidget {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.only(left: 0, right: 0),
-        itemCount: categories.length + 1, 
+        itemCount: categories.length + 1,
         itemBuilder: (context, index) {
           if (index == 0) {
             return _buildCategoryChip(
@@ -29,10 +40,10 @@ class CategorySlider extends StatelessWidget {
               onTap: () => onCategoryChanged(null),
             );
           }
-          
+
           final category = categories[index - 1];
           return _buildCategoryChip(
-            label: _getCategoryDisplayName(category),
+            label: _categoryNames[category] ?? category.toString(),
             isSelected: selectedCategory == category,
             onTap: () => onCategoryChanged(category),
           );
@@ -52,18 +63,18 @@ class CategorySlider extends StatelessWidget {
         label: Text(
           label,
           style: TextStyle(
-            color: isSelected ? Colors.white : Colors.grey[700],
+            color: isSelected ? Colors.white : const Color(0xFF616161), 
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
             fontSize: 16,
           ),
         ),
         selected: isSelected,
         onSelected: (_) => onTap(),
-        backgroundColor: Colors.grey[100],
-        selectedColor: Colors.grey[800],
+        backgroundColor: const Color(0xFFF5F5F5), 
+        selectedColor: const Color(0xFF424242), 
         checkmarkColor: Colors.white,
         side: BorderSide(
-          color: isSelected ? Colors.grey[800]! : Colors.grey[300]!,
+          color: isSelected ? const Color(0xFF424242) : const Color(0xFFE0E0E0), 
           width: 1,
         ),
         shape: RoundedRectangleBorder(
@@ -72,24 +83,5 @@ class CategorySlider extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       ),
     );
-  }
-
-  String _getCategoryDisplayName(Category category) {
-    switch (category) {
-      case Category.garnering:
-        return 'Garnering';
-      case Category.warm:
-        return 'Warm';
-      case Category.koud:
-        return 'Koud';
-      case Category.bediening:
-        return 'Bediening';
-      case Category.vries:
-        return 'Vries';
-      case Category.lunch:
-        return 'Lunch';
-      case Category.saladiere:
-        return 'Saladière';
-    }
   }
 }
