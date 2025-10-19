@@ -150,7 +150,6 @@ Future<void> saveAllCompletedTasks(DateTime currentDate, List<Task> filteredTask
                     "title": {"stringValue": task.title},
                     "description": {"stringValue": task.description},
                     "medewerker": {"stringValue": task.medewerker},
-                    "completedAt": {"stringValue": task.data["completedAt"] ?? ""},
                     "weekdays": {
                       "arrayValue": {
                         "values": task.weekdays.map((day) => {"integerValue": day.toString()}).toList()

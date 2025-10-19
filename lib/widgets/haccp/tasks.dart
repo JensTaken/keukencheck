@@ -67,7 +67,7 @@ class _TasksPageState extends State<TasksPage> {
     final title = task.title.toLowerCase();
     return title.toLowerCase() == "terugkoelen" ||
            (title.contains('ontvangst') && (title.contains('vrieswaren') || title.contains('koelwaren') || title.contains('droogwaren'))) ||
-           title == "Temperatuur koelingen controleren";
+           title == "temperatuur koelingen en vriezers controleren" || title == "emperatuur geregenereerd product";
   }
 
   void _showTaskDetailDialog(int index) {
