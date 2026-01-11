@@ -14,7 +14,7 @@ class SingleSticker extends StatefulWidget {
 class _SingleStickerState extends State<SingleSticker> {
   DateTime selectedDate = DateTime.now().add(const Duration(days: 1));
   final TextEditingController namecontroller = TextEditingController();
-
+  int quantity = 1;
   @override
   void initState() {
     super.initState();
@@ -121,7 +121,7 @@ class _SingleStickerState extends State<SingleSticker> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 320,
+      height: 350,
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border.fromBorderSide(BorderSide(color: Color(0xFFE0E0E0), width: 1)), 
@@ -138,15 +138,24 @@ class _SingleStickerState extends State<SingleSticker> {
               namecontroller: namecontroller,
               onPressedWegOp: selectDate,
               selectedDate: selectedDate,
+              quantity: quantity,
+              onQuantityChanged: (newQuantity) {
+                setState(() {
+                  quantity = newQuantity;
+                });
+              },
             ),
+            SizedBox(height: 8,),
             SelectAndPrint(
               title: "Print Sticker",
               employees: widget.employees,
               products: [
                 Product(
                   name: namecontroller.text,
-                  days: selectedDate.difference(DateTime.now()).inDays,
+                  quantity: quantity,
+                  days: 0,
                   categories: [Category.warm],
+                  expiryDateTime: selectedDate,
                 ),
               ],
               onPrintCompleted: resetAfterPrint,

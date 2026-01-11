@@ -1,5 +1,4 @@
 import 'package:keukencheck/classes/product.dart' show Product, Category;
-import 'package:keukencheck/classes/task.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -213,92 +212,6 @@ Future<List<String>> fetchEmployees() async {
     return employees;
   } catch (e) {
     return employeesFromCache();
-  }
-}
-
-Future<List<Task>> fetchTasks() async {
-  final String endpoint =
-      "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/v1/tasks?key=$apiKey";
-
-  final hasInternet = await hasInternetConnection();
-  print(hasInternet);
-  if(!hasInternet) {
-    print("here!");
-    return <Task>[];
-  }
-
-  try {
-    final response = await http
-        .get(Uri.parse(endpoint))
-        .timeout(const Duration(seconds: 10));
-
-    final Map<String, dynamic> data = json.decode(response.body);
-
-    if (!data.containsKey('fields') || data['fields'] == null) {
-      return <Task>[];
-    }
-
-    final fields = data['fields'] as Map<String, dynamic>;
-    if (!fields.containsKey('tasks') || fields['tasks'] == null) {
-      return <Task>[];
-    }
-    final tasksArray = fields['tasks']['arrayValue']['values'] as List<dynamic>;
-    final tasks = tasksArray
-        .map((e) {
-          final fields = e['mapValue']?['fields'] as Map<String, dynamic>?;
-          if (fields == null) return null;
-          
-          final title = fields['title']?['stringValue'] as String?;
-          final description = fields['description']?['stringValue'] as String?;
-          final weekdaysJson = fields['weekdays']?['arrayValue']?['values'] as List<dynamic>?;
-          
-          if (title == null || description == null || weekdaysJson == null || title.trim().isEmpty) return null;
-          
-          final weekdays = <int>[];
-          for (final dayItem in weekdaysJson) {
-            final day = int.tryParse(dayItem['integerValue']?.toString() ?? '');
-            if (day != null && day >= 1 && day <= 7) {
-              weekdays.add(day);
-            }
-          }
-          
-          if (weekdays.isEmpty) return null;
-          
-          final data = <String, dynamic>{};
-          final dataField = fields['data']?['mapValue']?['fields'] as Map<String, dynamic>?;
-          if (dataField != null) {
-            for (final entry in dataField.entries) {
-              final value = entry.value as Map<String, dynamic>?;
-              if (value != null) {
-                if (value.containsKey('stringValue')) {
-                  data[entry.key] = value['stringValue'];
-                } else if (value.containsKey('integerValue')) {
-                  data[entry.key] = int.tryParse(value['integerValue']?.toString() ?? '') ?? 0;
-                } else if (value.containsKey('booleanValue')) {
-                  data[entry.key] = value['booleanValue'] as bool;
-                }
-              }
-            }
-          }
-          
-          return Task(
-            title: title.trim(),
-            description: description.trim(),
-            weekdays: weekdays,
-            completed: fields['completed']?['booleanValue'] as bool? ?? false,
-            medewerker: fields['medewerker']?['stringValue'] as String? ?? '',
-            data: data,
-          );
-        })
-        .where((task) => task != null)
-        .cast<Task>()
-        .toList();
-
-    tasks.sort((a, b) => a.title.compareTo(b.title));
-
-    return tasks;
-  } catch (e) {
-    return <Task>[];
   }
 }
 

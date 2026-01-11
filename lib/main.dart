@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:keukencheck/classes/product.dart';
-import 'package:keukencheck/classes/task.dart';
 import 'package:keukencheck/functions/fetchers.dart';
 import 'package:keukencheck/pages/bulk_stickers.dart';
-import 'package:keukencheck/pages/haccp.dart';
 import 'package:keukencheck/pages/single_sticker.dart';
 
 void main() {
@@ -67,14 +65,12 @@ class _LayoutState extends State<Layout> {
       final results = await Future.wait([
         fetchEmployees(),
         fetchProducts(),
-        fetchTasks(),
       ]);
 
       print("All data loaded!");
       return {
         "employees": results[0] as List<String>,
         "products": results[1] as List<Product>,
-        "tasks": results[2] as List<Task>,
       };
     } catch (e) {
       print("Error loading data: $e");
@@ -82,7 +78,6 @@ class _LayoutState extends State<Layout> {
       return {
         "employees": <String>[],
         "products": <Product>[],
-        "tasks": <Task>[],
       };
     }
   }
@@ -107,7 +102,6 @@ class _LayoutState extends State<Layout> {
                 final data = snapshot.data!;
                 final employees = data["employees"] as List<String>;
                 final products = data["products"] as List<Product>;
-                final tasks = data["tasks"] as List<Task>;
                 return SingleChildScrollView(
                   child: constraints.maxWidth > 850
                       ? Row(
@@ -119,7 +113,6 @@ class _LayoutState extends State<Layout> {
                                 child: Column(
                                   children: [
                                     SingleSticker(employees: employees),
-                                    Haccp(employees: employees, tasks: tasks),
                                   ],
                                 ),
                               ),
@@ -146,7 +139,7 @@ class _LayoutState extends State<Layout> {
                                 onRefresh: _refreshData,
                               ),
                             ),
-                            Haccp(tasks: tasks, employees: employees),
+                            
                           ],
                         ),
                 );

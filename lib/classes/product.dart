@@ -4,6 +4,7 @@ class Product {
   final List<Category> categories;
   final bool selected;
   final int quantity;
+  final DateTime? expiryDateTime;
   
   Product({
     this.selected = false,
@@ -11,6 +12,7 @@ class Product {
     required this.name,
     required this.days,
     required this.categories,
+    this.expiryDateTime,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
@@ -33,6 +35,7 @@ class Product {
     List<Category>? categories,
     bool? selected,
     int? quantity,
+    DateTime? expiryDateTime,
   }) {
     return Product(
       name: name ?? this.name,
@@ -40,6 +43,7 @@ class Product {
       categories: categories ?? this.categories,
       selected: selected ?? this.selected,
       quantity: quantity ?? this.quantity,
+      expiryDateTime: expiryDateTime ?? this.expiryDateTime,
     );
   }
 
