@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final productid = "keukencheck-732e2";
 final apiKey = "AIzaSyAPDhGrzdD4Ztetk-k0dQofpgRDrbQpSVU";
+final dbVersion = "v1";
 
 const String _productsKey = 'cached_products';
 const String _employeesKey = 'cached_employees';
@@ -40,7 +41,7 @@ Future<bool> hasInternetConnection() async {
 
 Future<List<Product>> fetchProducts() async {
   final String endpoint =
-      "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/v1/products?key=$apiKey";
+      "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/$dbVersion/products?key=$apiKey";
 
   final hasInternet = await hasInternetConnection();
 
@@ -157,7 +158,7 @@ Future<List<Product>> fetchProducts() async {
 
 Future<List<String>> fetchEmployees() async {
   final String endpoint =
-      "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/v1/employees?key=$apiKey";
+      "https://firestore.googleapis.com/v1/projects/$productid/databases/(default)/documents/$dbVersion/employees?key=$apiKey";
 
   final hasInternet = await hasInternetConnection();
 

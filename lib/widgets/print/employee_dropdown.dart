@@ -22,7 +22,7 @@ class _EmployeeDropdownState extends State<EmployeeDropdown> {
     return Container(
       margin: const EdgeInsets.only(top: 8),
       child: DropdownButtonFormField<String>(
-        value: widget.employee,
+        initialValue: widget.employee,
         isExpanded: true,
         menuMaxHeight: 200,
 
