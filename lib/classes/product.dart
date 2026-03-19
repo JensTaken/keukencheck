@@ -56,4 +56,4 @@ class Product {
   // }
 }
 
-enum Category {warm, koud, bediening, vries, lunch, saladiere, garnering}
+enum Category {warm, koud, bediening, vriezer, lunch, saladiere, garnering}

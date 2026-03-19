@@ -19,7 +19,7 @@ class CategorySlider extends StatelessWidget {
     Category.warm: 'Warm',
     Category.koud: 'Koud',
     Category.bediening: 'Bediening',
-    Category.vries: 'Vries',
+    Category.vriezer: 'Vriezer',
     Category.lunch: 'Lunch',
     Category.saladiere: 'Saladière',
   };

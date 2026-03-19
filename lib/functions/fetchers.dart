@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final productid = "keukencheck-732e2";
 final apiKey = "AIzaSyAPDhGrzdD4Ztetk-k0dQofpgRDrbQpSVU";
-final dbVersion = "v1";
+final dbVersion = "v2";
 
 const String _productsKey = 'cached_products';
 const String _employeesKey = 'cached_employees';
